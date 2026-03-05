@@ -13,3 +13,25 @@ class Patient(models.Model):
 
     def __str__(self):
         return self.name
+    
+class Doctor(models.Model):
+    name = models.CharField(max_length=20)
+    email = models.EmailField()
+    area_of_specialization = models.CharField(max_length=20)
+    phone_number = models.CharField(max_length=10)
+
+    def __str__(self):
+        return self.name
+
+
+class MyAppointment(models.Model):
+    name = models.CharField(max_length=20)
+    email = models.EmailField()
+    phone = models.CharField(max_length=20)
+    datetime = models.DateTimeField()
+    department = models.CharField(max_length=20)
+    doctor = models.CharField(max_length=20)
+    message = models.TextField()
+
+    def __str__(self):
+        return self.name
